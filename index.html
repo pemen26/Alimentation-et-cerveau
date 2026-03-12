@@ -2,114 +2,32 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz sur le cerveau - Neurodon</title>
+  <title>Quiz Alimentation & Cerveau</title>
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 
-  <div id="homepage" class="homepage">
-    <div class="logo-home">
-      <a href="https://www.frcneurodon.org/">
-        <img src="LOGO_NEURODON_FRC.png" alt="Logo Neurodon - Fédération pour la Recherche sur le Cerveau">
-      </a>
-    </div>
-    <div class="badge" aria-hidden="true">● QUIZ</div>
-    <h1 class="main-title">Connaissez-vous vraiment<br>votre cerveau?</h1>
-    <p class="subtitle">Répondez simplement à ces quelques questions.</p>
-    <button class="btn-start" onclick="startQuiz()">Commencez le quiz</button>
-    <div class="decorative-lines" aria-hidden="true"></div>
+  <div class="logo"><img src="LOGO_NEURODON_FRC.png" alt="Logo"></div>
+
+  <div id="homePage" class="main-container">
+    <h1>Alimentation & Cerveau</h1>
+    <p>Évaluez l'impact de vos habitudes sur votre cerveau.</p>
+    <button id="btnStart" onclick="startQuiz()">Commencez le quiz</button>
   </div>
 
-  <div id="newsletterPage" class="newsletter-page" style="display: none;">
-    <div class="logo">
-      <a href="https://www.frcneurodon.org/">
-        <img src="LOGO_NEURODON_FRC.png" alt="Logo Neurodon">
-      </a>
-    </div>
-    <div class="newsletter-content">
-      <div class="badge" aria-hidden="true">● NEUROMINUTES</div>
-      <div class="newsletter-card">
-        <h3>Inscription à NeuroMinutes</h3>
-        <p>Inscrivez-vous pour recevoir des nouvelles sur la fondation et la recherche.</p>
-        <div class="input-group">
-          <span class="mail-icon" aria-hidden="true">✉</span>
-          <label for="newsletterEmail" class="sr-only" style="display:none;">Adresse email</label>
-          <input type="email" id="newsletterEmail" placeholder="Votre adresse mail" aria-label="Votre adresse mail">
-        </div>
-        <button class="btn-subscribe" onclick="validateNewsletter()">Je m'inscris</button>
-      </div>
-    </div>
-    <footer>
-      <div class="empreinte">
-        <img src="EMPREINTE_VERT-MOUSSE.png" alt="">
-      </div>
-    </footer>
+  <div id="quizContainer" class="main-container" style="display: none;">
+    <h2 id="questionText">Chargement...</h2>
+    <div id="optionsContainer" class="options"></div>
   </div>
 
-  <div id="quizPage" class="quiz-page" style="display: none;">
-    <div class="logo">
-       <a href="https://www.frcneurodon.org/">
-         <img src="LOGO_NEURODON_FRC.png" alt="Logo Neurodon">
-       </a>
-    </div>
-    
-    <div class="container">
-      <main class="quiz-main">
-        <h1 id="currentCategoryTitle" class="category-title">NOM RUBRIQUE</h1>
-        
-        <div id="funFactScreen" class="fun-fact-screen">
-          <div class="question-box fact-box">
-            <div class="saviez">
-              <h3 class="fact-label">LE SAVIEZ-VOUS ?</h3>
-              <p id="funFactText"></p>
-            </div>
-            <div class="carousel-dots" aria-hidden="true">
-              <span class="dot active"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-            </div>
-          </div>
-          <div class="nav-buttons">
-            <div></div>
-            <button class="btn-primary" onclick="startQuestions()">Suivant</button>
-          </div>
-        </div>
-
-        <div id="questionsScreen" style="display: none;">
-          <div class="progress-steps" id="progressSteps" role="progressbar" aria-label="Progression dans la rubrique"></div>
-          <div class="question-box">
-            <h2 id="questionText">Chargement de la question...</h2>
-            <div class="options" id="optionsContainer"></div>
-            <div id="explanationBox" class="explanation-style" style="display: none;"></div>
-          </div>
-          <div class="nav-dots" id="navDots" aria-hidden="true"></div>
-          <div class="nav-buttons">
-            <button class="btn-secondary" onclick="prev()" id="prevBtn">Précédent</button>
-            <button class="btn-primary" onclick="next()" id="nextBtn">Suivant</button>
-          </div>
-        </div>
-      </main>
-      
-      <aside class="sidebar" role="complementary" aria-label="Rubriques du quiz">
-        <nav class="categories">
-          <div class="category-item">Cerveau & activité intellectuelle</div>
-          <div class="category-item">Cerveau & activité physique</div>
-          <div class="category-item">Cerveau & alimentation</div>
-          <div class="category-item">Cerveau & sommeil</div>
-          <div class="category-item">Cerveau & interactions sociales</div>
-        </nav>
-      </aside>
-    </div>
-    
-    <footer>
-      <div class="empreinte">
-        <img src="EMPREINTE_VERT-MOUSSE.png" alt="">
-      </div>
-    </footer>
+  <div id="resultBox" class="main-container" style="display: none;">
+    <h2>Ton score : <span id="finalScore"></span>/20</h2>
+    <p id="comment"></p>
+    <button onclick="location.reload()">Recommencer</button>
   </div>
+
+  <footer class="empreinte"><img src="EMPREINTE_VERT-MOUSSE.png" alt=""></footer>
 
   <script src="src/main.js"></script>
-  <img src="727043fe0c5142f9dc5b1f316a6daba4311263e5.png" class="fixed-background-image" alt="">
 </body>
 </html>
